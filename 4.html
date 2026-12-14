@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>sifo dz | متجر الإلكترونيات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#5b8f72;--gd:#3f6f55;--gl:#e9f2ec;--ac:#f5a524;--tx:#1f2937;--mut:#6b7280;--bd:#dfe7e2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:#f7faf8;color:var(--tx);line-height:1.6}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:30;background:var(--g);color:#fff;box-shadow:0 2px 8px #0002}
+.nav{max-width:1100px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;direction:ltr;display:flex;align-items:center;gap:6px}
+.logo b{color:var(--ac)}
+.nav a{color:#fff;text-decoration:none;font-weight:600}
+.nav .sp{flex:1}
+.cartb{background:var(--ac);color:#000;border-radius:99px;padding:2px 9px;font-size:13px;margin-inline-start:4px}
+.hero{background:linear-gradient(160deg,var(--g),var(--gd));color:#fff;text-align:center;padding:70px 18px}
+.hero h1{margin:0;font-size:clamp(34px,8vw,64px);font-weight:800;direction:ltr}
+.hero h1 b{color:var(--ac)}
+.hero p{font-size:18px;opacity:.95;margin:10px 0 22px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 22px;background:var(--ac);color:#000;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.g{background:var(--g);color:#fff}.btn.wa{background:#25d366;color:#fff}.btn.w{width:100%;padding:14px;font-size:17px}
+section{max-width:1100px;margin:auto;padding:34px 18px}
+h2{margin:0 0 16px;font-size:28px;color:var(--gd);border-inline-start:6px solid var(--ac);padding-inline-start:12px}
+.search{width:100%;padding:12px 16px;border:1px solid var(--bd);border-radius:12px;margin-bottom:16px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px #0000000a}
+.ph{aspect-ratio:1;background:var(--gl);display:grid;place-items:center;font-size:54px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.card .in{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:16px}.card small{color:var(--mut)}
+.price{color:var(--gd);font-weight:800;font-size:18px}
+.box{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:18px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.it span{flex:1}
+.q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--bd);background:var(--gl);cursor:pointer;font-weight:800}
+.q{display:flex;align-items:center;gap:8px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.sum{background:var(--gl);border-radius:12px;padding:12px;margin:14px 0}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sum .t{font-size:19px;font-weight:800;color:var(--gd);border-top:1px solid var(--bd);margin-top:6px;padding-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.empty{text-align:center;color:var(--mut);padding:22px}
+footer{background:var(--gd);color:#fff;text-align:center;padding:26px 18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:12px;z-index:99}
+</style>
+</head>
+<body>
+
+<header><div class="nav">
+  <div class="logo">⚡ sifo <b>dz</b></div>
+  <a href="#menu">المنتجات</a>
+  <a href="#order">طلبك <span class="cartb" id="cc">0</span></a>
+  <a href="#sell">بيع سلعتك</a>
+  <a href="#contact">تواصل معنا</a>
+</div></header>
+
+<div class="hero">
+  <h1>sifo <b>dz</b></h1>
+  <p>إلكترونيات أصلية بأسعار مناسبة، اختار طلبك وابعته على واتساب 🚚 توصيل لـ 58 ولاية</p>
+  <a class="btn" href="#menu">تصفح المنتجات</a>
+</div>
+
+<section id="menu">
+  <h2>المنتجات</h2>
+  <input class="search" id="q" placeholder="🔍 ابحث عن منتج...">
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="order">
+  <h2>طلبك</h2>
+  <div class="box">
+    <div id="items"></div>
+    <div id="form">
+      <div class="two">
+        <div><label>الاسم الكامل</label><input id="nm" placeholder="الاسم"></div>
+        <div><label>رقم الهاتف</label><input id="ph" type="tel" placeholder="05 / 06 / 07 ..."></div>
+      </div>
+      <label>الولاية</label><select id="wl"></select>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rm" style="width:auto"> احفظ بياناتي للطلبات القادمة (اختياري)</label>
+      <div class="sum" id="sum"></div>
+      <button class="btn wa w" id="send">📲 إرسال الطلب على واتساب</button>
+    </div>
+  </div>
+</section>
+
+<section id="sell">
+  <h2>بيع سلعتك</h2>
+  <div class="box">
+    <p style="margin-top:0;color:var(--mut)">اكتب بيانات سلعتك، وبعد فتح واتساب ابعث صورتها في المحادثة. إذا قبلها سيف الدين تنزل في الموقع.</p>
+    <div class="two">
+      <div><label>اسمك</label><input id="sn"></div>
+      <div><label>رقم هاتفك</label><input id="sp" type="tel"></div>
+      <div><label>اسم السلعة</label><input id="si"></div>
+      <div><label>السعر (دج)</label><input id="sc" type="number"></div>
+    </div>
+    <label>وصف / حالة السلعة</label><textarea id="sd" rows="2"></textarea>
+    <button class="btn g w" id="sbtn" style="margin-top:14px">إرسال السلعة على واتساب</button>
+  </div>
+</section>
+
+<footer id="contact">
+  <h3 style="margin:0 0 6px">تواصل معنا</h3>
+  <p style="margin:0 0 12px">صاحب المتجر: سيف الدين</p>
+  <a class="btn wa" id="wal" target="_blank" rel="noopener">💬 واتساب</a>
+  <p style="margin:16px 0 0;opacity:.8;font-size:13px">© sifo dz</p>
+</footer>
+
+<script>
+/* =====================================================
+   ✏️ الإعدادات: عدّل هنا فقط
+   ===================================================== */
+const SHOP = {
+  whatsapp: "213550000000",   // رقم سيف الدين بصيغة دولية بدون + ولا صفر (مثال: 213 ثم الرقم بدون 0)
+  currency: "دج"
+};
+
+/* المنتجات: لإضافة منتج انسخ سطراً وعدّله.
+   image: ضع صورة المنتج في مجلد اسمه images بجانب هذا الملف، واكتب مثلاً "images/phone.jpg"
+   (اتركها "" لتظهر أيقونة بدل الصورة) */
+const PRODUCTS = [
+  { id:1, name:"سماعة بلوتوث لاسلكية", price:3500, desc:"بطارية تدوم 20 ساعة",  image:"", icon:"🎧" },
+  { id:2, name:"شاحن سريع 65W",        price:2200, desc:"يناسب الهاتف واللابتوب", image:"", icon:"🔌" },
+  { id:3, name:"باور بانك 20000mAh",    price:4800, desc:"شحن سريع بمنفذين",       image:"", icon:"🔋" },
+  { id:4, name:"ساعة ذكية",             price:6500, desc:"مقاومة للماء",           image:"", icon:"⌚" },
+  { id:5, name:"كابل Type-C قوي",       price:600,  desc:"طول 1 متر",              image:"", icon:"🔗" },
+  { id:6, name:"ماوس لاسلكي",           price:1500, desc:"هادئ ومريح",             image:"", icon:"🖱️" }
+];
+
+/* أسعار التوصيل لكل ولاية (بالدينار): عدّل الأرقام كما تريد */
+const DELIVERY = {
+"01 أدرار":1000,"02 الشلف":600,"03 الأغواط":900,"04 أم البواقي":600,"05 باتنة":600,"06 بجاية":600,"07 بسكرة":800,"08 بشار":1000,"09 البليدة":500,"10 البويرة":600,
+"11 تمنراست":1400,"12 تبسة":700,"13 تلمسان":650,"14 تيارت":650,"15 تيزي وزو":600,"16 الجزائر":450,"17 الجلفة":850,"18 جيجل":600,"19 سطيف":600,"20 سعيدة":700,
+"21 سكيكدة":600,"22 سيدي بلعباس":650,"23 عنابة":600,"24 قالمة":650,"25 قسنطينة":600,"26 المدية":600,"27 مستغانم":600,"28 المسيلة":700,"29 معسكر":650,"30 ورقلة":1000,
+"31 وهران":550,"32 البيض":1000,"33 إليزي":1500,"34 برج بوعريريج":600,"35 بومرداس":500,"36 الطارف":650,"37 تندوف":1500,"38 تيسمسيلت":700,"39 الوادي":1000,"40 خنشلة":700,
+"41 سوق أهراس":650,"42 تيبازة":500,"43 ميلة":600,"44 عين الدفلى":600,"45 النعامة":1000,"46 عين تموشنت":650,"47 غرداية":950,"48 غليزان":650,"49 تيميمون":1300,"50 برج باجي مختار":1500,
+"51 أولاد جلال":900,"52 بني عباس":1200,"53 عين صالح":1400,"54 عين قزام":1500,"55 تقرت":950,"56 جانت":1500,"57 المغير":950,"58 المنيعة":1100
+};
+/* ===================================================== */
+
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('ar-DZ')+' '+SHOP.currency;
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('sifo_cart')||'{}');const me=JSON.parse(localStorage.getItem('sifo_me')||'null');if(me){$('nm').value=me.n;$('ph').value=me.p;$('wl').value=me.w;$('rm').checked=true}}catch(e){}
+
+$('wl').innerHTML='<option value="">اختر الولاية</option>'+Object.keys(DELIVERY).map(w=>`<option>${w}</option>`).join('');
+try{const me=JSON.parse(localStorage.getItem('sifo_me')||'null');if(me){$('nm').value=me.n;$('ph').value=me.p;$('wl').value=me.w;$('rm').checked=true}}catch(e){}
+$('wal').href='https://wa.me/'+SHOP.whatsapp;
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2500)}
+function save(){try{localStorage.setItem('sifo_cart',JSON.stringify(cart))}catch(e){}}
+
+function grid(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=PRODUCTS.filter(p=>!q||(p.name+' '+p.desc).toLowerCase().includes(q));
+  $('grid').innerHTML=list.length?list.map(p=>`
+    <div class="card">
+      <div class="ph">${p.image?`<img src="${p.image}" alt="" onerror="this.parentNode.textContent='${p.icon||'📦'}'">`:(p.icon||'📦')}</div>
+      <div class="in"><h3>${p.name}</h3><small>${p.desc||''}</small><div class="price">${fmt(p.price)}</div><div style="flex:1"></div>
+      <button class="btn g" onclick="add(${p.id})">أضف للطلب</button></div>
+    </div>`).join(''):'<div class="empty">لا توجد نتائج</div>';
+}
+function add(id){cart[id]=(cart[id]||0)+1;save();draw();toast('أُضيف للطلب ✓')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();draw()}
+function lines(){return Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q})).filter(x=>x.p)}
+
+function draw(){
+  const L=lines();$('cc').textContent=L.reduce((a,b)=>a+b.q,0);
+  $('items').innerHTML=L.length?L.map(({p,q})=>`<div class="it"><span>${p.name}<br><b class="price" style="font-size:15px">${fmt(p.price)}</b></span>
+    <div class="q"><button onclick="chg(${p.id},1)">+</button><b>${q}</b><button onclick="chg(${p.id},-1)">−</button></div></div>`).join(''):'<div class="empty">طلبك فارغ، اختر من المنتجات 👆</div>';
+  $('form').style.display=L.length?'block':'none';
+  const sub=L.reduce((a,b)=>a+b.p.price*b.q,0),dv=$('wl').value?DELIVERY[$('wl').value]:0;
+  $('sum').innerHTML=`<div><span>المجموع</span><b>${fmt(sub)}</b></div><div><span>التوصيل</span><b>${$('wl').value?fmt(dv):'اختر الولاية'}</b></div><div class="t"><span>الإجمالي</span><span>${fmt(sub+dv)}</span></div>`;
+  return{L,sub,dv};
+}
+function wa(text){window.open('https://wa.me/'+SHOP.whatsapp+'?text='+encodeURIComponent(text),'_blank')}
+
+$('send').onclick=()=>{
+  const n=$('nm').value.trim(),p=$('ph').value.trim().replace(/\s/g,''),w=$('wl').value,{L,sub,dv}=draw();
+  if(n.length<3)return toast('اكتب اسمك الكامل');
+  if(!/^0[567]\d{8}$/.test(p))return toast('رقم هاتف جزائري غير صحيح');
+  if(!w)return toast('اختر الولاية');
+  if($('rm').checked){try{localStorage.setItem('sifo_me',JSON.stringify({n,p,w}))}catch(e){}}else{try{localStorage.removeItem('sifo_me')}catch(e){}}
+  wa(`🛒 *طلب جديد - sifo dz*\n\n👤 الاسم: ${n}\n📞 الهاتف: ${p}\n📍 الولاية: ${w}\n\n`+L.map(({p,q})=>`• ${p.name} ×${q} = ${fmt(p.price*q)}`).join('\n')+`\n\n💰 المجموع: ${fmt(sub)}\n🚚 التوصيل: ${fmt(dv)}\n✅ *الإجمالي: ${fmt(sub+dv)}*`);
+};
+$('sbtn').onclick=()=>{
+  const n=$('sn').value.trim(),p=$('sp').value.trim(),i=$('si').value.trim(),c=$('sc').value;
+  if(!n||!p||!i||!(+c>0))return toast('أكمل الاسم والهاتف والسلعة والسعر');
+  wa(`📦 *عرض سلعة للبيع - sifo dz*\n\n👤 الاسم: ${n}\n📞 الهاتف: ${p}\n🏷️ السلعة: ${i}\n💵 السعر: ${fmt(c)}\n📝 الوصف: ${$('sd').value.trim()||'-'}\n\n(سأرسل صورة السلعة هنا)`);
+};
+$('q').oninput=grid;$('wl').onchange=draw;
+grid();draw();
+</script>
+</body>
+</html>
